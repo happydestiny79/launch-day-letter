@@ -5,7 +5,7 @@ _Updated: 2026-12-28 by Hermes_
 ## Live URL
 
 - Game: https://happydestiny79.github.io/launch-day-letter/
-- Launcher: https://happydestiny79.github.io/playable-games/ (updated to point here after the move)
+- Launcher: https://happydestiny79.github.io/playable-games/ (points here after the playable-games launcher PR)
 - Source of truth: `main`; this file is updated in the same PR as the change.
 
 ## What's playable
@@ -19,8 +19,9 @@ _Updated: 2026-12-28 by Hermes_
 - Live full loop: the same script against the live GitHub Pages root.
 - Console/page errors: 0 expected; the workflow fails on any.
 - Screenshots: title and completion at both viewports; each must be non-blank (minimum 12 colors, >2% non-white).
-- CI run: pending — this repo's first `Playtest gate` run.
-- Ready gate: live URL loads pending; CI tests pending; full loop manual ✅ / CI pending.
+- CI run: https://github.com/happydestiny79/launch-day-letter/actions/runs/52451144557 (green; branch and live full loops).
+- Screenshots artifact: https://github.com/happydestiny79/launch-day-letter/actions/runs/52451144557/artifacts/18114783487 (`shots`; branch + live; phone 390×844 @2x and desktop 1440×900; title + completion).
+- Ready gate: live URL loads ✅; CI tests ✅; full loop ✅.
 - Device: not device-tested yet; CI viewport tests only.
 
 ## Known bugs
@@ -33,4 +34,4 @@ _Updated: 2026-12-28 by Hermes_
 
 ## Next step
 
-Run this repo's first Playtest gate, record the green run and artifact in this file, then open the fresh `Ready for playtest` issue and complete the playable-games launcher cleanup.
+Open the fresh `Ready for playtest` issue on this repo; on playable-games, close issue #2 and complete the launcher cleanup (remove the old folder and point the card to this live URL).
