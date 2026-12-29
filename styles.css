@@ -112,6 +112,18 @@ h2 {
   letter-spacing: -0.015em;
 }
 
+.briefing-grid h1,
+.side-note h1,
+.source-body > h1,
+.write-paper > h1,
+.deliver-card > h1,
+.museum-label > h1,
+.complete-head > h1 {
+  font-size: clamp(1.6rem, 3.2vw, 2.25rem);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+}
+
 h3 {
   font-size: clamp(1.25rem, 2.2vw, 1.5rem);
 }
@@ -708,6 +720,7 @@ button {
   color: var(--coral-dark);
 }
 
+.side-note h1,
 .side-note h2 {
   font-size: 1.5rem;
 }
@@ -762,6 +775,11 @@ button {
 .source-body {
   padding: clamp(1.1rem, 3vw, 1.9rem);
   background: #fffdf7;
+}
+
+.source-body > h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.5rem, 2.8vw, 2rem);
 }
 
 .source-art {
@@ -1111,6 +1129,11 @@ textarea:focus {
   transform: rotate(4deg);
 }
 
+.deliver-card > h1 {
+  margin-bottom: 0.5rem;
+  font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+}
+
 .deliver-copy h2 {
   margin-bottom: 0.5rem;
 }
@@ -1216,6 +1239,7 @@ textarea:focus {
   background: var(--white);
 }
 
+.museum-label h1,
 .museum-label h2 {
   margin-bottom: 0.5rem;
 }
@@ -1243,6 +1267,7 @@ textarea:focus {
   margin-bottom: 1.25rem;
 }
 
+.complete-head h1,
 .complete-head h2 {
   margin-bottom: 0.35rem;
   color: var(--navy);

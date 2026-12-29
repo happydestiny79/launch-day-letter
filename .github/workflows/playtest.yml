@@ -38,6 +38,9 @@ jobs:
       - name: Full loop on the branch build
         run: node scripts/playtest.mjs --base-url http://127.0.0.1:8000/ --out-dir shots/branch
 
+      - name: Accessibility smoke on the branch build
+        run: node scripts/a11y.mjs --base-url http://127.0.0.1:8000/
+
       - name: Wait for the live Pages site
         run: |
           for i in $(seq 1 30); do
@@ -54,6 +57,9 @@ jobs:
 
       - name: Full loop on the live URL
         run: node scripts/playtest.mjs --base-url "$LIVE_URL" --out-dir shots/live
+
+      - name: Accessibility smoke on the live URL
+        run: node scripts/a11y.mjs --base-url "$LIVE_URL"
 
       - name: List screenshots
         run: find shots -maxdepth 2 -type f -printf '%p %s bytes\n' | sort

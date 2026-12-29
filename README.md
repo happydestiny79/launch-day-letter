@@ -27,6 +27,7 @@ The letter is a fictional story set in a realistic historical context. The rocke
 - A completion certificate with the player's museum label and a print button; the print stylesheet shows only the certificate and label.
 - Read-aloud for Nia's letter (browser speech synthesis).
 - Text-size control (A+).
+- Semantic heading structure (one h1 per screen) and an automated accessibility smoke in CI across the full loop.
 - Progress saved in `localStorage` under a separate key, so Job 2 does not share progress with Job 1.
 - Responsive mobile-first layout and keyboard-accessible controls.
 - Teacher notes and Florida B.E.S.T. standards on the completion screen.
@@ -50,7 +51,8 @@ The completion screen lists `SS.3.A.1.1`, `SS.4.A.1.1`, and `SS.5.A.1.1` (analyz
 - `quality-audit.md` — gate, rubric, test log, and known limits.
 - `STATUS.md` — live URL, playable loop, test results, known bugs, and next step.
 - `scripts/playtest.mjs` — full-loop Playwright gate at phone and desktop viewports.
-- `.github/workflows/playtest.yml` — CI that runs the gate on the branch build and the live URL.
+- `scripts/a11y.mjs` — full-loop accessibility smoke: accessible names/labels, one h1 per screen, no duplicate IDs, main landmark, keyboard focus, and console errors.
+- `.github/workflows/playtest.yml` — CI that runs both gates on the branch build and the live Pages URL.
 
 No build step or runtime dependencies are required. Google Fonts is loaded from the Google Fonts CDN; the game falls back to system fonts if it is unavailable.
 
@@ -59,6 +61,7 @@ No build step or runtime dependencies are required. Google Fonts is loaded from 
 - `scripts/playtest.mjs` drives the full loop start to finish, including a deliberate wrong answer and correct retry.
 - It runs at phone 390×844 @2x touch and desktop 1440×900, asserts the completion heading, seal, four badges, certificate text, and print handler (with `window.print` stubbed), and uploads non-blank title/completion/certificate/print screenshots as the `shots` artifact.
 - `.github/workflows/playtest.yml` runs the gate on the branch build and the live Pages URL, waiting for the Pages build if needed.
+- The same workflow runs `scripts/a11y.mjs` on the branch and live builds; it drives the full loop and checks accessible names/labels, one h1 per screen, no duplicate IDs, a main landmark, keyboard focus, and console/page errors.
 - `STATUS.md` records the current gate, CI run, screenshot artifact, and known limits.
 
 ## Hosting
