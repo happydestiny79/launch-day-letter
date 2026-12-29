@@ -37,7 +37,7 @@ Vertical slice: second job in **The Chronical Post Office** series, set in Titus
 - Separate `localStorage` key: with Job 1 set to complete and Job 2's key cleared, Job 2 shows its own title and does not show Job 1's completion.
 - Phone viewport (390×844): CI full-loop test at 390×844 @2x touch passed on branch and live; this is a browser viewport, not a hardware phone.
 - Live GitHub Pages build: full flow completed with the rocket title art, Saturn V drawing, Florida map, letter, postal-plane delivery, completion seal, and four badges.
-- CI full loop (Playwright, 2026-12-28): prior launcher run on the same game code passed at 390×844 @2x touch and 1440×900, including a deliberate wrong answer and correct retry; 4 badges, 0 console/page errors, non-blank screenshots. This repo's first gate run: pending; its green run/artifact will replace this note.
+- CI full loop (Playwright, 2026-12-29): branch and live builds at 390×844 @2x touch and 1440×900, including a deliberate wrong answer and correct retry. Both viewports showed 4 completion badges and 0 console/page errors; title and completion screenshots were non-blank. Green run: https://github.com/happydestiny79/launch-day-letter/actions/runs/52451144557 — screenshots: https://github.com/happydestiny79/launch-day-letter/actions/runs/52451144557/artifacts/18114783487 (`shots`).
 
 ## Known limits
 
