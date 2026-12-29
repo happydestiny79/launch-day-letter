@@ -55,6 +55,9 @@ jobs:
       - name: Full loop on the live URL
         run: node scripts/playtest.mjs --base-url "$LIVE_URL" --out-dir shots/live
 
+      - name: Accessibility smoke
+        run: node scripts/a11y.mjs --base-url "$LIVE_URL"
+
       - name: List screenshots
         run: find shots -maxdepth 2 -type f -printf '%p %s bytes\n' | sort
 
