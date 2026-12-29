@@ -25,6 +25,12 @@
 - The label check requires a substantive sentence and a word indicating what the artifact is or what it shows (letter/artifact/shows/tells/source/rocket/moon/launch/space/Titusville/Kennedy/Merritt).
 - These are lightweight checks for a vertical slice, not a claims-about-learning assessment system.
 
+## Completion artifact
+
+- The completion screen includes a certificate with the job title, a short completion statement, the four skill badges, the seal date, and the player's museum label.
+- A "Print certificate" button calls the browser print dialog. Print CSS hides the topbar, footer, completion head/seal/badges, museum case, label card, learned list, teacher details, and actions, leaving the certificate and label on a white page.
+- No account, name, or server data is collected; the certificate is generated from the current game state and printed locally.
+
 ## Technical choices
 
 - Standalone repo with the game at the root, so Job 2 has its own Pages URL and can evolve independently of the launcher. The game remains a self-contained slice with its own `index.html`, `styles.css`, `app.js`, README, decisions, audit, STATUS, and test script.
@@ -51,7 +57,8 @@
 
 ## Next logical steps
 
-1. Add a shared engine/content pack and job picker if the series grows beyond a few jobs.
-2. Replace the lightweight writing checks with a teacher-reviewed rubric or short constructed-response review.
-3. Add recorded narration and a consistent illustration set.
-4. Test on real tablets and Chromebooks; tune reading load and writing time.
+1. Extend read-aloud to the briefing, each source, the label, and the completion summary.
+2. Add a shared engine/content pack and job picker if the series grows beyond a few jobs.
+3. Replace the lightweight writing checks with a teacher-reviewed rubric or short constructed-response review.
+4. Add recorded narration and a consistent illustration set.
+5. Test on real tablets and Chromebooks; tune reading load and writing time.

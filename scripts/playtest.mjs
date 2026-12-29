@@ -128,11 +128,38 @@ try {
     const badgeCount = await page.locator('.badge-row .badge').count();
     if (badgeCount !== 4) throw new Error(`expected 4 completion badges, found ${badgeCount}`);
 
+    const certificate = page.locator('.certificate');
+    await certificate.waitFor({ state: 'visible', timeout: 10000 });
+    await certificate.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(200);
+    const certificateFile = path.join(outDir, `certificate-${vp.name}.png`);
+    await page.screenshot({ path: certificateFile, fullPage: false });
+    const certificateMetrics = await checkNonBlank(certificateFile);
+    const certificateText = (await certificate.innerText()).toLowerCase();
+    if (!certificateText.includes('certificate of completion')) {
+      throw new Error('certificate text missing');
+    }
+
+    await page.evaluate(() => {
+      window.print = () => { window.__certificatePrinted = true; };
+    });
+    await clickButton(page, /Print certificate/);
+    const printed = await page.evaluate(() => window.__certificatePrinted === true);
+    if (!printed) throw new Error('Print certificate did not call window.print');
+
     await page.locator('.complete-card').scrollIntoViewIfNeeded();
     await page.waitForTimeout(300);
     const completionFile = path.join(outDir, `completion-${vp.name}.png`);
     await page.screenshot({ path: completionFile, fullPage: false });
     const completionMetrics = await checkNonBlank(completionFile);
+
+    await page.emulateMedia({ media: 'print' });
+    await certificate.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(200);
+    const printFile = path.join(outDir, `certificate-print-${vp.name}.png`);
+    await page.screenshot({ path: printFile, fullPage: true });
+    const printMetrics = await checkNonBlank(printFile);
+    await page.emulateMedia({ media: 'screen' });
 
     if (errors.length) throw new Error(`${vp.name} console/page errors:\n${errors.join('\n')}`);
 
@@ -140,6 +167,9 @@ try {
       viewport: vp.name,
       title: titleMetrics,
       completion: completionMetrics,
+      certificate: certificateMetrics,
+      print: printMetrics,
+      printed,
       badges: badgeCount,
       consoleErrors: errors.length,
     });
