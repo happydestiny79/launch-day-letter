@@ -465,7 +465,7 @@
         <div class="panel briefing-grid">
           <div>
             <p class="kicker">A new job</p>
-            <h2>The letter from 1969</h2>
+            <h1>The letter from 1969</h1>
             <p>Pip found a letter stuck in the time sorter. It is from Nia, a girl in Titusville, Florida, in 1969. She watched a giant rocket launch and wants to write to her cousin, but she is not sure what to say.</p>
             <p>Your job: read the letter, investigate three sources, and help Nia write a short letter to Eli. Then add the letter to the museum.</p>
             <ul class="briefing-checklist">
@@ -497,7 +497,7 @@
           </article>
           <aside class="side-note">
             <p class="kicker">A primary source</p>
-            <h2>Why this letter matters</h2>
+            <h1>Why this letter matters</h1>
             <p>A primary source is a first-hand account from the past. A letter written by someone who was there can tell us what life was like — what people noticed, worried about, and wanted to say.</p>
             <button class="text-link" type="button" data-action="speak" data-text="${escapeHtml(LETTER_TEXT)}">Read the letter aloud</button>
             <button class="button button-brass" type="button" data-action="start-sources">Investigate 3 sources</button>
@@ -555,6 +555,7 @@
             <span class="source-type">${source.type}</span>
           </div>
           <div class="source-body">
+            <h1>${source.title}</h1>
             ${source.media}
             <p class="source-caption">${source.caption}</p>
             <div class="question-block">
@@ -598,7 +599,7 @@
             </div>
           </aside>
           <div class="panel write-paper">
-            <h2>Help Nia write to Eli</h2>
+            <h1>Help Nia write to Eli</h1>
             <p>Write a short letter. A good letter tells Eli what is happening in Titusville and uses one fact from your sources.</p>
             <label for="letter">Your letter</label>
             <textarea id="letter" name="letter" rows="9" placeholder="Dear Eli,&#10;&#10;You will not believe what is happening in Titusville.&#10;&#10;Your friend,&#10;Nia">${escapeHtml(state.letter)}</textarea>
@@ -620,7 +621,7 @@
         ${lessonTop(4, 'Build the exhibit')}
         <div class="panel deliver-card">
           <p class="kicker">Delivery complete</p>
-          <h2>The letter is on its way</h2>
+          <h1>The letter is on its way</h1>
           <p class="lede">Nia folds her letter, a postal plane flies toward Ohio, and Eli reads it there. The Post Office can add the letter to the museum.</p>
           <div class="deliver-scene" aria-hidden="true">
             <div class="deliver-track">
@@ -658,7 +659,7 @@
             </div>
           </div>
           <div class="panel museum-label">
-            <h2>Write a museum label</h2>
+            <h1>Write a museum label</h1>
             <p>A museum label helps visitors understand what the artifact is and why it matters. Write one or two sentences.</p>
             <label for="label">Your label</label>
             <textarea id="label" rows="5" placeholder="This letter tells us how children watched the Apollo 11 launch in 1969. It shows that space travel was a big event that brought families together.">${escapeHtml(state.label)}</textarea>
@@ -683,7 +684,7 @@
         <div class="panel complete-card">
           <div class="complete-head">
             <p class="kicker">Exhibit sealed</p>
-            <h2>The Launch Day Letter is ready</h2>
+            <h1>The Launch Day Letter is ready</h1>
             <p class="lede">Nia’s letter is in the museum case, with a label written by you. The Post Office has a new story about Florida’s space age.</p>
           </div>
           <div class="completion-seal" aria-hidden="true"><span>Exhibit<br>sealed</span></div>

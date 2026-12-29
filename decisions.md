@@ -31,6 +31,12 @@
 - A "Print certificate" button calls the browser print dialog. Print CSS hides the topbar, footer, completion head/seal/badges, museum case, label card, learned list, teacher details, and actions, leaving the certificate and label on a white page.
 - No account, name, or server data is collected; the certificate is generated from the current game state and printed locally.
 
+## Accessibility
+
+- Every screen has one h1 for its primary task; the render routine focuses that h1.
+- CI runs `scripts/a11y.mjs` on the branch and live builds; it drives the full loop and checks accessible names/labels, one h1, no duplicate IDs, a main landmark, keyboard focus, and console/page errors.
+- The smoke is automated, not a full screen-reader/real-device/audio audit; those remain known limits.
+
 ## Technical choices
 
 - Standalone repo with the game at the root, so Job 2 has its own Pages URL and can evolve independently of the launcher. The game remains a self-contained slice with its own `index.html`, `styles.css`, `app.js`, README, decisions, audit, STATUS, and test script.
