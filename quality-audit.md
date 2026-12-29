@@ -38,7 +38,7 @@ Vertical slice: second job in **The Chronical Post Office** series, set in Titus
 - Phone viewport (390×844): CI full-loop test at 390×844 @2x touch passed on branch and live; this is a browser viewport, not a hardware phone.
 - Live GitHub Pages build: full flow completed with the rocket title art, Saturn V drawing, Florida map, letter, postal-plane delivery, completion seal, and four badges.
 - CI full loop (Playwright, 2026-12-29): branch and live builds at 390×844 @2x touch and 1440×900, including a deliberate wrong answer and correct retry. Both viewports showed 4 completion badges and 0 console/page errors; title and completion screenshots were non-blank. Green run: https://github.com/happydestiny79/launch-day-letter/actions/runs/52451144557 — screenshots: https://github.com/happydestiny79/launch-day-letter/actions/runs/52451144557/artifacts/18114783487 (`shots`).
-- Completion certificate/print (this slice): after sealing, the certificate is visible with “Certificate of Completion”; the print button calls `window.print` (stubbed in CI); the screen and print-media screenshots are non-blank at both viewports. This slice's CI run/artifact is recorded in the follow-up commit before merge.
+- Completion certificate/print (this slice): main run 52459044458 green; branch and live builds at 390×844 @2x and 1440×900; certificate text, print handler stub, non-blank certificate/print screenshots, 4 badges, 0 console/page errors. Green run: https://github.com/happydestiny79/launch-day-letter/actions/runs/52459044458 — screenshots: https://github.com/happydestiny79/launch-day-letter/actions/runs/52459044458/artifacts/18118516928 (`shots`).
 
 ## Known limits
 
