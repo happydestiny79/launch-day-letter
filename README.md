@@ -14,7 +14,7 @@ The player:
 2. Investigates three sources: the letter, a drawing of the Saturn V rocket at a launch pad, and a map of Florida showing Titusville and the Kennedy Space Center.
 3. Answers a short source-detective question for each source, with retry and explanatory feedback.
 4. Helps Nia write a short letter to Eli.
-5. Writes a museum label and seals the exhibit.
+5. Writes a museum label, seals the exhibit, and prints a completion certificate.
 
 The letter is a fictional story set in a realistic historical context. The rocket drawing is based on 1969 photographs of the Saturn V; the map is a stylized map of Florida. Apollo 11 launched on July 16, 1969.
 
@@ -24,6 +24,7 @@ The letter is a fictional story set in a realistic historical context. The rocke
 - Three sources with multiple-choice questions, gentle retry, and short explanatory feedback.
 - A guided letter-writing screen with a word bank, hint, and a check for a greeting, one source fact, and a closing.
 - A museum-label task with a short content check.
+- A completion certificate with the player's museum label and a print button; the print stylesheet shows only the certificate and label.
 - Read-aloud for Nia's letter (browser speech synthesis).
 - Text-size control (A+).
 - Progress saved in `localStorage` under a separate key, so Job 2 does not share progress with Job 1.
@@ -56,7 +57,7 @@ No build step or runtime dependencies are required. Google Fonts is loaded from 
 ## Playtest gate
 
 - `scripts/playtest.mjs` drives the full loop start to finish, including a deliberate wrong answer and correct retry.
-- It runs at phone 390×844 @2x touch and desktop 1440×900, asserts the completion heading, seal, and four badges, checks for console/page errors, and uploads non-blank title/completion screenshots as the `shots` artifact.
+- It runs at phone 390×844 @2x touch and desktop 1440×900, asserts the completion heading, seal, four badges, certificate text, and print handler (with `window.print` stubbed), and uploads non-blank title/completion/certificate/print screenshots as the `shots` artifact.
 - `.github/workflows/playtest.yml` runs the gate on the branch build and the live Pages URL, waiting for the Pages build if needed.
 - `STATUS.md` records the current gate, CI run, screenshot artifact, and known limits.
 

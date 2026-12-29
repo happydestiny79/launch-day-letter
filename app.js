@@ -367,6 +367,14 @@
     }[character]));
   }
 
+  function todayLabel() {
+    return new Date().toLocaleDateString(undefined, {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    });
+  }
+
   function letterHtml() {
     return LETTER_PARAGRAPHS.map((text, index) => {
       const isSignOff = index === LETTER_PARAGRAPHS.length - 1;
@@ -697,6 +705,28 @@
             <h3>Your museum label</h3>
             <p class="label-text">${escapeHtml(state.label)}</p>
           </div>
+          <section class="certificate" aria-labelledby="certificate-title">
+            <div class="certificate-inner">
+              <p class="certificate-kicker">Chronical Post Office · Museum Exhibit</p>
+              <h3 id="certificate-title">Certificate of Completion</h3>
+              <p class="certificate-name">The Launch Day Letter</p>
+              <p class="certificate-line">This certifies that a junior courier completed the job: read Nia’s letter, investigated a letter, a drawing, and a map, wrote a reply, and sealed the exhibit.</p>
+              <div class="certificate-badges" aria-label="Skills practiced">
+                <span class="badge">Primary source</span>
+                <span class="badge badge-teal">Map + drawing</span>
+                <span class="badge badge-coral">My letter</span>
+                <span class="badge badge-purple">Museum label</span>
+              </div>
+              <div class="certificate-footer">
+                <span>Exhibit sealed</span>
+                <span class="certificate-date">${escapeHtml(todayLabel())}</span>
+              </div>
+              <div class="certificate-label">
+                <p class="certificate-label-title">Your museum label</p>
+                <p class="label-text">${escapeHtml(state.label)}</p>
+              </div>
+            </div>
+          </section>
           <hr class="divider">
           <h3>What we learned</h3>
           <ul class="learned-list">
@@ -715,6 +745,7 @@
             </ul>
           </details>
           <div class="complete-actions">
+            <button class="button button-brass button-large" type="button" data-action="print-certificate">Print certificate</button>
             <button class="button button-primary button-large" type="button" data-action="play-again">Play again</button>
             <button class="button button-ghost button-large" type="button" data-action="title">Back to the post office</button>
           </div>
@@ -964,6 +995,9 @@
         break;
       case 'seal':
         sealExhibit();
+        break;
+      case 'print-certificate':
+        if (typeof window.print === 'function') window.print();
         break;
       case 'play-again':
         startJob();
