@@ -19,12 +19,13 @@ _Updated: 2026-12-29 by Hermes_
 - Live full loop: the same script against the live GitHub Pages root.
 - Console/page errors: 0 expected; the workflow fails on any.
 - Certificate/print: the gate asserts certificate text, stubs `window.print`, and captures non-blank certificate/print screenshots at both viewports.
-- A11y smoke: this PR's run link added in the follow-up commit before merge; the certificate code gate 52459044458 is green.
+- A11y smoke: main run 52460991960 green; branch and live builds at both viewports; 0 console/page errors.
+- Main gate: full loop + a11y smoke on main; run 52460991960 green; screenshots artifact 18120365021 (`shots`; branch + live; phone/desktop; title, completion, certificate, print).
 - Screenshots: title, completion, certificate, and print-media certificate at both viewports; each must be non-blank (minimum 12 colors, >2% non-white).
 - CI run: https://github.com/happydestiny79/launch-day-letter/actions/runs/52459044458 (green; branch and live full loops).
 - Screenshots artifact: https://github.com/happydestiny79/launch-day-letter/actions/runs/52459044458/artifacts/18118516928 (`shots`; branch + live; phone 390×844 @2x and desktop 1440×900; title, completion, certificate, print).
 - Launcher card: playable-games live hub verified with a cache-busting query; card title/href point here and the old folder URL returns 404.
-- Ready gate: in progress — heading fixes/a11y smoke slice; the previous certificate gate held, but the issue is closed while the branch is in flight. Re-open only after CI/live/full-loop/a11y verification.
+- Ready gate: live URL loads ✅; CI/a11y smoke ✅; full loop ✅ (main run 52460991960; artifact 18120365021; ready issue #9 open).
 - Device: not device-tested yet; CI viewport tests only.
 
 ## Known bugs
@@ -39,4 +40,4 @@ _Updated: 2026-12-29 by Hermes_
 
 ## Next step
 
-Next slice: extend read-aloud to the briefing, sources, label, and completion summary; reopen the ready issue only after the gate holds.
+Next slice: extend read-aloud to the briefing, sources, label, and completion summary; ready issue #9 is open.
