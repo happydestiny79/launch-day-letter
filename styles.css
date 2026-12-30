@@ -546,12 +546,14 @@ button {
   background: #1a2b44;
 }
 
-.title-hero-art svg {
+.title-hero-art .painted-hero,
+.title-hero-art img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
+  object-position: center 42%;
 }
 
 .title-hero-copy {
@@ -610,19 +612,20 @@ button {
 
 .job-card-stamp {
   position: absolute;
-  left: 0.85rem;
-  bottom: 0.75rem;
-  padding: 0.3rem 0.45rem;
-  border: 3px dashed var(--coral);
-  border-radius: 6px;
-  font-size: 0.58rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--coral-dark);
-  transform: rotate(-12deg);
-  opacity: 0.75;
+  right: 0.75rem;
+  top: 0.65rem;
+  width: 4.25rem;
+  height: 4.25rem;
+  transform: rotate(8deg);
+  opacity: 0.92;
   pointer-events: none;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.18));
+}
+
+.job-card-stamp img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .job-card-top {
@@ -648,9 +651,121 @@ button {
 
 .job-card p {
   margin: 0;
-  padding-bottom: 1.4rem;
+  padding-right: 4.5rem;
   color: var(--ink-soft);
   font-size: 0.92rem;
+}
+
+.title-tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.5rem;
+  margin: 0 0 0.85rem;
+}
+
+.title-tile {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.35rem;
+  min-height: 6.5rem;
+  padding: 0.5rem 0.4rem 0.45rem;
+  border: 3px solid var(--ink);
+  border-radius: var(--radius);
+  background: #fffaf0;
+  box-shadow: var(--shadow-ink);
+  font: inherit;
+  font-weight: 800;
+  font-size: 0.78rem;
+  line-height: 1.15;
+  text-align: center;
+  color: var(--ink);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.title-tile:hover {
+  background: #fff;
+}
+
+.title-tile:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--ink);
+}
+
+.title-tile:focus-visible {
+  outline: 4px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.title-tile-art,
+.title-tile .painted-icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  display: block;
+}
+
+.title-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.step-art {
+  display: flex;
+  justify-content: center;
+  margin: 0 0 0.85rem;
+}
+
+.step-art-img,
+.step-art .painted-icon {
+  width: min(7.5rem, 42vw);
+  display: block;
+}
+
+.step-art img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.12));
+}
+
+.museum-visual {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.museum-visual .painted-museum,
+.museum-visual .painted-museum img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  border: 2px solid var(--ink);
+  box-shadow: var(--shadow-small);
+}
+
+.artifact-compact .artifact-letter {
+  max-height: 14rem;
+}
+
+.completion-hero {
+  margin: 0 0 1rem;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 2px solid rgba(20, 33, 61, 0.15);
+  box-shadow: var(--shadow-small);
+}
+
+.completion-hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center 55%;
 }
 
 .title-actions {
@@ -1831,6 +1946,25 @@ textarea:focus {
   .completion-seal span {
     font-size: 0.82rem;
   }
+
+  .title-tiles {
+    grid-template-columns: 1fr;
+  }
+
+  .title-tile {
+    flex-direction: row;
+    min-height: 4.25rem;
+    justify-content: flex-start;
+    padding: 0.55rem 0.75rem;
+    text-align: left;
+  }
+
+  .title-tile-art,
+  .title-tile .painted-icon {
+    width: 3rem;
+    height: 3rem;
+    flex: 0 0 auto;
+  }
 }
 
 @media print {
@@ -1848,9 +1982,11 @@ textarea:focus {
   .topbar,
   .footer,
   .complete-head,
+  .completion-hero,
   .completion-seal,
   .badge-row,
   .museum-case,
+  .museum-visual,
   .label-card,
   .learned-list,
   .teacher-details,
