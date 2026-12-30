@@ -426,34 +426,42 @@
     const hasResume = !state.completed && state.screen !== 'title' && state.updatedAt > 0;
     return `
       <section class="screen title-screen">
-        <div class="title-art">${ROCKET_SVG}</div>
-        <div class="title-copy">
-          <p class="kicker">A time-travel history game</p>
-          <h1>The Chronical Post Office</h1>
-          <p class="lede">Read a letter from the past. Investigate three sources. Help Nia write to her cousin — then put the letter in a museum case.</p>
+        <div class="title-shell">
+          <div class="title-card">
+            <div class="title-hero">
+              <div class="title-hero-art">${ROCKET_SVG}</div>
+              <div class="title-hero-copy">
+                <p class="kicker">A time-travel history game</p>
+                <h1>The Chronical Post Office</h1>
+              </div>
+            </div>
+            <h2 class="title-mission-name">The Launch Day Letter</h2>
+            <p class="lede title-blurb">Read a letter from the past. Investigate three sources. Help Nia write to her cousin — then put the letter in a museum case.</p>
+            <div class="job-card">
+              <span class="job-card-stamp" aria-hidden="true">Air mail</span>
+              <div class="job-card-top"><span>Job 2</span><span>Florida, 1969</span></div>
+              <h3 class="job-card-heading">Courier briefing</h3>
+              <p>About 8 minutes · Grades 3–5 · Social studies, reading, and writing</p>
+            </div>
+            <div class="title-actions">
+              ${hasResume
+                ? `<button class="button button-cta button-large" type="button" data-action="resume">Resume job</button>
+                   <button class="button button-ghost button-large" type="button" data-action="restart">Start over</button>`
+                : state.completed
+                  ? `<button class="button button-cta button-large" type="button" data-action="play-again">Play again</button>`
+                  : `<button class="button button-cta button-large" type="button" data-action="start">Start the job</button>`}
+            </div>
+            <details class="how-to">
+              <summary>How to play</summary>
+              <p>You are a junior courier for a secret mail service that runs between moments. Each job gives you a letter from the past, sources to investigate, and a short writing task. There are no timers and no permanent fails.</p>
+              <ul>
+                <li>Read the letter and the sources.</li>
+                <li>Answer a short question for each source.</li>
+                <li>Write a letter or a museum label using what you learned.</li>
+              </ul>
+            </details>
+          </div>
         </div>
-        <div class="job-card">
-          <div class="job-card-top"><span>Job 2</span><span>Florida, 1969</span></div>
-          <h2>The Launch Day Letter</h2>
-          <p>About 8 minutes · Grades 3–5 · Social studies, reading, and writing</p>
-        </div>
-        <div class="title-actions">
-          ${hasResume
-            ? `<button class="button button-brass button-large" type="button" data-action="resume">Resume job</button>
-               <button class="button button-ghost button-large" type="button" data-action="restart">Start over</button>`
-            : state.completed
-              ? `<button class="button button-brass button-large" type="button" data-action="play-again">Play again</button>`
-              : `<button class="button button-brass button-large" type="button" data-action="start">Start the job</button>`}
-        </div>
-        <details class="how-to">
-          <summary>How to play</summary>
-          <p>You are a junior courier for a secret mail service that runs between moments. Each job gives you a letter from the past, sources to investigate, and a short writing task. There are no timers and no permanent fails.</p>
-          <ul>
-            <li>Read the letter and the sources.</li>
-            <li>Answer a short question for each source.</li>
-            <li>Write a letter or a museum label using what you learned.</li>
-          </ul>
-        </details>
       </section>
     `;
   }

@@ -40,4 +40,4 @@ _Updated: 2026-12-30 by Grok Bot (visual polish PR)_
 
 ## Next step
 
-**Grok Bot** holds the baton: open visual-polish PR (Fraunces display type, refined palette/paper grain, mobile-first spacing, gameplay screenshot in CI). Merge after Elston playtest sign-off. Following slice: extend read-aloud to the briefing, sources, label, and completion summary.
+**Grok Bot** holds the baton: PR #11 bold redesign (Trailblazers-class glass UI, launch-night backdrop, hero title card, gameplay screenshot in CI). Merge after Elston playtest sign-off. Following slice: extend read-aloud to the briefing, sources, label, and completion summary.
