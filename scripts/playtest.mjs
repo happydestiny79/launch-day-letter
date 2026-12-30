@@ -92,6 +92,11 @@ try {
     await clickButton(page, /Read Nia/);
     await clickButton(page, /Investigate 3 sources/);
 
+    await page.locator('.source-card').first().waitFor({ state: 'visible', timeout: 10000 });
+    const gameplayFile = path.join(outDir, `gameplay-${vp.name}.png`);
+    await page.screenshot({ path: gameplayFile, fullPage: false });
+    const gameplayMetrics = await checkNonBlank(gameplayFile);
+
     for (let i = 0; i < 3; i += 1) {
       if (i === 0) {
         // Deliberate wrong answer, then the correct retry.
@@ -166,6 +171,7 @@ try {
     results.push({
       viewport: vp.name,
       title: titleMetrics,
+      gameplay: gameplayMetrics,
       completion: completionMetrics,
       certificate: certificateMetrics,
       print: printMetrics,

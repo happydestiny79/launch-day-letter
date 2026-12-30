@@ -1,6 +1,6 @@
 # Status — The Launch Day Letter (standalone)
 
-_Updated: 2026-12-29 by Hermes_
+_Updated: 2026-12-30 by Grok Bot (visual polish PR)_
 
 ## Live URL
 
@@ -25,7 +25,7 @@ _Updated: 2026-12-29 by Hermes_
 - CI run: https://github.com/happydestiny79/launch-day-letter/actions/runs/52459044458 (green; branch and live full loops).
 - Screenshots artifact: https://github.com/happydestiny79/launch-day-letter/actions/runs/52459044458/artifacts/18118516928 (`shots`; branch + live; phone 390×844 @2x and desktop 1440×900; title, completion, certificate, print).
 - Launcher card: playable-games live hub verified with a cache-busting query; card title/href point here and the old folder URL returns 404.
-- Ready gate: live URL loads ✅; CI/a11y smoke ✅; full loop ✅ (main run 52460991960; artifact 18120365021; ready issue #9 open).
+- Ready gate: live URL loads ✅; CI/a11y smoke ✅; full loop ✅ (main run 52460991960; artifact 18120365021; ready issue #9 closed for visual polish pass).
 - Device: not device-tested yet; CI viewport tests only.
 
 ## Known bugs
@@ -40,4 +40,4 @@ _Updated: 2026-12-29 by Hermes_
 
 ## Next step
 
-Next slice: extend read-aloud to the briefing, sources, label, and completion summary; ready issue #9 is open.
+**Grok Bot** holds the baton: open visual-polish PR (Fraunces display type, refined palette/paper grain, mobile-first spacing, gameplay screenshot in CI). Merge after Elston playtest sign-off. Following slice: extend read-aloud to the briefing, sources, label, and completion summary.
