@@ -612,14 +612,15 @@ button {
 
 .job-card-stamp {
   position: absolute;
-  right: 0.75rem;
-  top: 0.65rem;
-  width: 4.25rem;
-  height: 4.25rem;
-  transform: rotate(8deg);
-  opacity: 0.92;
+  right: 0.55rem;
+  bottom: 0.5rem;
+  top: auto;
+  width: 2.65rem;
+  height: 2.65rem;
+  transform: rotate(9deg);
+  opacity: 0.88;
   pointer-events: none;
-  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.18));
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.16));
 }
 
 .job-card-stamp img {
@@ -632,14 +633,21 @@ button {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 0.5rem;
+  align-items: baseline;
+  gap: 0.35rem 0.75rem;
   margin-bottom: 0.45rem;
-  padding-right: 0.25rem;
+  padding-right: 0;
   font-size: 0.72rem;
   font-weight: 800;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #8a2c43;
+}
+
+.job-card-top span:last-child {
+  margin-left: auto;
+  text-align: right;
+  white-space: nowrap;
 }
 
 .job-card-heading {
@@ -651,16 +659,17 @@ button {
 
 .job-card p {
   margin: 0;
-  padding-right: 4.5rem;
+  padding-right: 3rem;
+  padding-bottom: 0.15rem;
   color: var(--ink-soft);
   font-size: 0.92rem;
 }
 
 .title-tiles {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.5rem;
-  margin: 0 0 0.85rem;
+  margin: 0 0 0.65rem;
 }
 
 .title-tile {
@@ -669,9 +678,9 @@ button {
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  gap: 0.35rem;
-  min-height: 6.5rem;
-  padding: 0.5rem 0.4rem 0.45rem;
+  gap: 0.3rem;
+  min-height: 5.5rem;
+  padding: 0.45rem 0.3rem 0.4rem;
   border: 3px solid var(--ink);
   border-radius: var(--radius);
   background: #fffaf0;
@@ -1947,23 +1956,60 @@ textarea:focus {
     font-size: 0.82rem;
   }
 
+  .title-card {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .title-blurb {
+    margin-bottom: 0.55rem;
+    font-size: 0.88rem;
+    line-height: 1.4;
+  }
+
+  .job-card {
+    margin-bottom: 0.55rem;
+    padding: 0.85rem 0.9rem 0.9rem 1rem;
+  }
+
+  .job-card-top {
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+  }
+
   .title-tiles {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.35rem;
+    margin-bottom: 0.5rem;
   }
 
   .title-tile {
-    flex-direction: row;
-    min-height: 4.25rem;
-    justify-content: flex-start;
-    padding: 0.55rem 0.75rem;
-    text-align: left;
+    flex-direction: column;
+    min-height: 4.6rem;
+    padding: 0.32rem 0.2rem 0.28rem;
+    font-size: 0.62rem;
+    line-height: 1.1;
+    border-width: 2px;
+    border-radius: 14px;
+    box-shadow: 0 3px 0 var(--ink);
   }
 
   .title-tile-art,
   .title-tile .painted-icon {
-    width: 3rem;
-    height: 3rem;
+    width: 2.35rem;
+    height: 2.35rem;
     flex: 0 0 auto;
+  }
+
+  .title-actions {
+    margin-top: 0.15rem;
+  }
+
+  .title-hero-art .painted-hero,
+  .title-hero-art img {
+    max-height: 10.5rem;
+    object-fit: cover;
+    object-position: center 40%;
   }
 }
 
