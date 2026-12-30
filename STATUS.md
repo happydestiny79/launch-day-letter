@@ -25,7 +25,7 @@ _Updated: 2026-12-30 by Grok Bot (visual polish PR)_
 - CI run: https://github.com/happydestiny79/launch-day-letter/actions/runs/52459044458 (green; branch and live full loops).
 - Screenshots artifact: https://github.com/happydestiny79/launch-day-letter/actions/runs/52459044458/artifacts/18118516928 (`shots`; branch + live; phone 390×844 @2x and desktop 1440×900; title, completion, certificate, print).
 - Launcher card: playable-games live hub verified with a cache-busting query; card title/href point here and the old folder URL returns 404.
-- Ready gate: live URL loads ✅; CI/a11y smoke ✅; full loop ✅ (main run 52460991960; artifact 18120365021; ready issue #9 closed for visual polish pass).
+- Ready gate: live URL loads ✅; CI/a11y smoke ✅; full loop ✅ (main run 52460991960; artifact 18120365021; ready issue #9 — close when visual polish PR merges).
 - Device: not device-tested yet; CI viewport tests only.
 
 ## Known bugs
