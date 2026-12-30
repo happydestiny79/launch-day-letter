@@ -367,6 +367,40 @@
     }[character]));
   }
 
+  const HERO_ALT = 'Families and spectators watch the Saturn V rocket lift off from across the Indian River in 1969, with palm trees and vintage cars along the shore.';
+
+  const MUSEUM_ALT = 'A museum display case holds Nia’s airmail letter and a small silver model rocket on blue velvet inside a wooden case.';
+
+  function heroPicture(className = '', options = {}) {
+    const lazy = options.lazy === true;
+    const load = lazy ? 'lazy' : 'eager';
+    const priority = lazy ? '' : ' fetchpriority="high"';
+    return `
+      <picture class="painted-hero ${className}">
+        <source type="image/webp" srcset="assets/img/hero-800.webp 800w, assets/img/hero-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 560px">
+        <source type="image/jpeg" srcset="assets/img/hero-800.jpg 800w, assets/img/hero-1600.jpg 1600w" sizes="(max-width: 720px) 100vw, 560px">
+        <img src="assets/img/hero-1600.jpg" alt="${escapeHtml(HERO_ALT)}" width="1600" height="900" decoding="async" loading="${load}"${priority}>
+      </picture>`;
+  }
+
+  function iconPicture(base, className = '', lazy = true) {
+    const load = lazy ? 'lazy' : 'eager';
+    return `
+      <picture class="painted-icon ${className}">
+        <source type="image/webp" srcset="assets/img/${base}-256.webp 1x, assets/img/${base}.webp 2x">
+        <img src="assets/img/${base}-256.jpg" alt="" width="256" height="256" decoding="async" loading="${load}">
+      </picture>`;
+  }
+
+  function museumPicture(className = '', lazy = true) {
+    const load = lazy ? 'lazy' : 'eager';
+    return `
+      <picture class="painted-museum ${className}">
+        <source type="image/webp" srcset="assets/img/icon-museum-256.webp 1x, assets/img/icon-museum.webp 2x">
+        <img src="assets/img/icon-museum-256.jpg" alt="${escapeHtml(MUSEUM_ALT)}" width="384" height="384" decoding="async" loading="${load}">
+      </picture>`;
+  }
+
   function todayLabel() {
     return new Date().toLocaleDateString(undefined, {
       year: 'numeric',
@@ -426,34 +460,56 @@
     const hasResume = !state.completed && state.screen !== 'title' && state.updatedAt > 0;
     return `
       <section class="screen title-screen">
-        <div class="title-art">${ROCKET_SVG}</div>
-        <div class="title-copy">
-          <p class="kicker">A time-travel history game</p>
-          <h1>The Chronical Post Office</h1>
-          <p class="lede">Read a letter from the past. Investigate three sources. Help Nia write to her cousin — then put the letter in a museum case.</p>
+        <div class="title-shell">
+          <div class="title-card">
+            <div class="title-hero">
+              <div class="title-hero-art">${heroPicture('title-hero-img', { lazy: false })}</div>
+              <div class="title-hero-copy">
+                <p class="kicker">A time-travel history game</p>
+                <h1>The Chronical Post Office</h1>
+              </div>
+            </div>
+            <h2 class="title-mission-name">The Launch Day Letter</h2>
+            <p class="lede title-blurb">Read a letter from the past. Investigate three sources. Help Nia write to her cousin — then put the letter in a museum case.</p>
+            <div class="job-card">
+              <div class="job-card-stamp" aria-hidden="true">${iconPicture('icon-airmail', 'job-card-stamp-art', true)}</div>
+              <div class="job-card-top"><span>Job 2</span><span>Florida, 1969</span></div>
+              <h3 class="job-card-heading">Courier briefing</h3>
+              <p>About 8 minutes · Grades 3–5 · Social studies, reading, and writing</p>
+            </div>
+            <div class="title-tiles" role="group" aria-label="Parts of this job">
+              <button type="button" class="title-tile" data-action="open-howto" data-howto="howto-play">
+                ${iconPicture('icon-airmail', 'title-tile-art', true)}
+                <span>How to play</span>
+              </button>
+              <button type="button" class="title-tile" data-action="open-howto" data-howto="howto-sources">
+                ${iconPicture('icon-sources', 'title-tile-art', true)}
+                <span>3 sources</span>
+              </button>
+              <button type="button" class="title-tile" data-action="open-howto" data-howto="howto-museum">
+                ${iconPicture('icon-museum', 'title-tile-art', true)}
+                <span>Museum case</span>
+              </button>
+            </div>
+            <div class="title-actions">
+              ${hasResume
+                ? `<button class="button button-cta button-large" type="button" data-action="resume">Resume job</button>
+                   <button class="button button-ghost button-large" type="button" data-action="restart">Start over</button>`
+                : state.completed
+                  ? `<button class="button button-cta button-large" type="button" data-action="play-again">Play again</button>`
+                  : `<button class="button button-cta button-large" type="button" data-action="start">Start the job</button>`}
+            </div>
+            <details class="how-to" id="how-to-play">
+              <summary id="howto-play">How to play</summary>
+              <p>You are a junior courier for a secret mail service that runs between moments. Each job gives you a letter from the past, sources to investigate, and a short writing task. There are no timers and no permanent fails.</p>
+              <ul>
+                <li id="howto-letter">Read the letter and the sources.</li>
+                <li id="howto-sources">Answer a short question for each source.</li>
+                <li id="howto-museum">Write a letter or a museum label using what you learned.</li>
+              </ul>
+            </details>
+          </div>
         </div>
-        <div class="job-card">
-          <div class="job-card-top"><span>Job 2</span><span>Florida, 1969</span></div>
-          <h2>The Launch Day Letter</h2>
-          <p>About 8 minutes · Grades 3–5 · Social studies, reading, and writing</p>
-        </div>
-        <div class="title-actions">
-          ${hasResume
-            ? `<button class="button button-brass button-large" type="button" data-action="resume">Resume job</button>
-               <button class="button button-ghost button-large" type="button" data-action="restart">Start over</button>`
-            : state.completed
-              ? `<button class="button button-brass button-large" type="button" data-action="play-again">Play again</button>`
-              : `<button class="button button-brass button-large" type="button" data-action="start">Start the job</button>`}
-        </div>
-        <details class="how-to">
-          <summary>How to play</summary>
-          <p>You are a junior courier for a secret mail service that runs between moments. Each job gives you a letter from the past, sources to investigate, and a short writing task. There are no timers and no permanent fails.</p>
-          <ul>
-            <li>Read the letter and the sources.</li>
-            <li>Answer a short question for each source.</li>
-            <li>Write a letter or a museum label using what you learned.</li>
-          </ul>
-        </details>
       </section>
     `;
   }
@@ -555,6 +611,9 @@
             <span class="source-type">${source.type}</span>
           </div>
           <div class="source-body">
+            <div class="step-art step-art-sources" aria-hidden="true">
+              ${iconPicture('icon-sources', 'step-art-img', true)}
+            </div>
             <h1>${source.title}</h1>
             ${source.media}
             <p class="source-caption">${source.caption}</p>
@@ -599,6 +658,9 @@
             </div>
           </aside>
           <div class="panel write-paper">
+            <div class="step-art step-art-write" aria-hidden="true">
+              ${iconPicture('icon-airmail', 'step-art-img', true)}
+            </div>
             <h1>Help Nia write to Eli</h1>
             <p>Write a short letter. A good letter tells Eli what is happening in Titusville and uses one fact from your sources.</p>
             <label for="letter">Your letter</label>
@@ -650,9 +712,9 @@
       <section class="screen">
         ${lessonTop(4, 'Build the exhibit')}
         <div class="museum-grid">
-          <div class="museum-case">
-            <div class="museum-glass"></div>
-            <div class="artifact">
+          <div class="museum-visual">
+            ${museumPicture('museum-case-art', false)}
+            <div class="artifact artifact-compact">
               <span class="artifact-stamp">Artifact 01</span>
               <p class="artifact-meta">Letter from Nia • 1969</p>
               <div class="artifact-letter">${letterHtml()}</div>
@@ -687,6 +749,9 @@
             <h1>The Launch Day Letter is ready</h1>
             <p class="lede">Nia’s letter is in the museum case, with a label written by you. The Post Office has a new story about Florida’s space age.</p>
           </div>
+          <div class="completion-hero" aria-hidden="true">
+            ${heroPicture('completion-hero-img', { lazy: true })}
+          </div>
           <div class="completion-seal" aria-hidden="true"><span>Exhibit<br>sealed</span></div>
           <div class="badge-row" aria-label="Skills practiced">
             <span class="badge">Primary source</span>
@@ -694,13 +759,8 @@
             <span class="badge badge-coral">My letter</span>
             <span class="badge badge-purple">Museum label</span>
           </div>
-          <div class="museum-case" style="margin-bottom:1.25rem;">
-            <div class="museum-glass"></div>
-            <div class="artifact">
-              <span class="artifact-stamp">Artifact 01</span>
-              <p class="artifact-meta">Letter from Nia • 1969</p>
-              <div class="artifact-letter">${letterHtml()}</div>
-            </div>
+          <div class="museum-visual museum-visual-complete" style="margin-bottom:1.25rem;">
+            ${museumPicture('museum-case-art', true)}
           </div>
           <div class="label-card">
             <h3>Your museum label</h3>
@@ -1019,6 +1079,20 @@
       case 'speak':
         speak(trigger.dataset.text || '');
         break;
+      case 'open-howto': {
+        const details = document.getElementById('how-to-play');
+        if (details) details.open = true;
+        const targetId = trigger.dataset.howto || 'howto-play';
+        const target = document.getElementById(targetId);
+        if (target) {
+          target.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          target.setAttribute('tabindex', '-1');
+          target.focus({ preventScroll: true });
+        } else {
+          details?.querySelector('summary')?.focus();
+        }
+        break;
+      }
       default:
         break;
     }

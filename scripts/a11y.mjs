@@ -63,6 +63,11 @@ async function audit(page, screen) {
     }
 
     for (const el of document.querySelectorAll('svg[role="img"], img')) {
+      if (el.tagName.toLowerCase() === 'img') {
+        if (el.hasAttribute('alt')) continue;
+        issues.push('img without alt');
+        continue;
+      }
       if (!nameOf(el)) issues.push(`${el.tagName.toLowerCase()} without accessible name`);
     }
 
