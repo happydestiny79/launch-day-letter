@@ -48,3 +48,8 @@ _Updated: 2026-12-31 by ruben_
 ## Next step
 
 PR #11 (bold redesign) is merged. Next slice: extend read-aloud to the briefing, sources, label, and completion summary, then the unified job picker/content-pack engine. Grok Bot can take the next visual/content slice via a grok-bot issue in this repo.
+## Overnight — 2026-12-31
+
+- PR #4 closed as redundant: the a11y smoke script is already in `main`.
+- Restored plain `STATUS.md` via PR #15 after an accidental base64 commit; merged.
+- PR #11 visual polish remains merged. Next slice: extend read-aloud to the briefing, sources, label, and completion summary; then Grok Bot art passes under the 11 craft rules.
