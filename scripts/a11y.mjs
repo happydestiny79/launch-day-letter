@@ -1,6 +1,6 @@
-// Accessibility smoke for The Launch Day Letter.
-// Drives the full loop and checks accessible names/labels, one h1 per screen,
-// no duplicate IDs, a main landmark, and keyboard focus at both viewports.
+// Accessibility smoke for The Launch Day Letter: drives all three levels and the series completion.
+// Checks accessible names/labels, one h1 per screen, no duplicate IDs, a main landmark,
+// and keyboard focus at both viewports.
 // Usage: node scripts/a11y.mjs --base-url <url>
 import { chromium } from 'playwright';
 
@@ -17,14 +17,41 @@ const viewports = [
   { name: 'desktop', width: 1440, height: 900, deviceScaleFactor: 1, hasTouch: false, isMobile: false },
 ];
 
-const letter = `Dear Eli,
+const levels = [
+  {
+    key: 'launch',
+    continue: /Continue to The Moon Landing/,
+    letter: `Dear Eli,
 
 You will not believe what is happening in Titusville. The Saturn V rocket lifted off and headed to the moon.
 
 Your friend,
-Nia`;
+Nia`,
+    label: `This letter tells us how children watched the Apollo 11 launch in 1969. It shows that space travel was a big event that brought families together.`,
+  },
+  {
+    key: 'moon',
+    continue: /Continue to The Return/,
+    letter: `Dear Eli,
 
-const label = `This letter tells us how children watched the Apollo 11 launch in 1969. It shows that space travel was a big event that brought families together.`;
+You will not believe what happened on the moon. The lunar module landed, and two astronauts walked on the surface. They landed in the Sea of Tranquility on July 20, 1969.
+
+Your friend,
+Nia`,
+    label: `This letter tells us how children watched the moon landing in 1969. It shows the lunar module landing at the Sea of Tranquility and two astronauts walking on the moon.`,
+  },
+  {
+    key: 'return',
+    continue: null,
+    letter: `Dear Eli,
+
+You will not believe how the Apollo 11 crew came home. Their capsule splashed down in the Pacific, and a recovery ship waited nearby. They came home safely on July 24, 1969.
+
+Your friend,
+Nia`,
+    label: `This letter tells us how children followed the Apollo 11 crew’s return in 1969. It shows the capsule splashing down in the Pacific and the recovery ship arriving.`,
+  },
+];
 
 async function clickButton(page, name, timeout = 10000) {
   await page.getByRole('button', { name }).first().click({ timeout });
@@ -131,7 +158,7 @@ try {
     });
 
     await page.goto(baseUrl, { waitUntil: 'load', timeout: 30000 });
-    await page.getByRole('button', { name: /Start the job/ }).first().waitFor({ state: 'visible', timeout: 10000 });
+    await page.getByRole('button', { name: /Start the series/ }).first().waitFor({ state: 'visible', timeout: 10000 });
 
     const screens = [];
     async function check(screen) {
@@ -146,47 +173,56 @@ try {
     }
 
     await check('title');
-    await clickButton(page, /Start the job/);
-    await check('briefing');
-    await clickButton(page, /Read Nia/);
-    await check('letter');
-    await clickButton(page, /Investigate 3 sources/);
+    await clickButton(page, /Start the series/);
 
-    for (let i = 0; i < 3; i += 1) {
-      await check(`source ${i + 1}`);
-      if (i === 0) {
-        await page.locator('.option').nth(1).click();
-        await waitText(page, /Try again\./);
-        await page.locator('.option').first().click();
-      } else {
-        await page.locator('.option').first().click();
+    for (let levelIndex = 0; levelIndex < levels.length; levelIndex += 1) {
+      const level = levels[levelIndex];
+
+      await check('briefing');
+      await clickButton(page, /Read Nia/);
+      await check('letter');
+      await clickButton(page, /Investigate 3 sources/);
+
+      for (let source = 0; source < 3; source += 1) {
+        await check(`source ${source + 1}`);
+        if (source === 0) {
+          await page.locator('.option').nth(1).click();
+          await waitText(page, /Try again\./);
+          await page.locator('.option').first().click();
+        } else {
+          await page.locator('.option').first().click();
+        }
+        await waitText(page, /That.s right\./);
+        if (source < 2) {
+          await clickButton(page, /Next source/);
+        } else {
+          await clickButton(page, /Write Nia/);
+        }
       }
-      await waitText(page, /That.s right\./);
-      if (i < 2) {
-        await clickButton(page, /Next source/);
-      } else {
-        await clickButton(page, /Write Nia/);
+
+      await page.locator('#letter').waitFor({ state: 'visible', timeout: 10000 });
+      await check('write');
+      await page.locator('#letter').fill(level.letter);
+      await clickButton(page, /Check my letter/);
+      await waitText(page, /Your letter is ready\./);
+      await clickButton(page, /Deliver the letter/);
+      await page.getByRole('heading', { name: /The letter is on its way/ }).first().waitFor({ state: 'visible', timeout: 10000 });
+      await check('deliver');
+
+      await clickButton(page, /Add the letter to the museum/);
+      await page.locator('#label').waitFor({ state: 'visible', timeout: 10000 });
+      await check('museum');
+      await page.locator('#label').fill(level.label);
+      await clickButton(page, /Check my label/);
+      await waitText(page, /Your label is ready\./);
+      await clickButton(page, /Seal the exhibit/);
+      await page.getByRole('heading', { name: level.key === 'return' ? /The Launch Day Letter series is complete/ : /Letter is ready/ }).first().waitFor({ state: 'visible', timeout: 10000 });
+      await check('complete');
+
+      if (level.continue) {
+        await clickButton(page, level.continue);
       }
     }
-
-    await page.locator('#letter').waitFor({ state: 'visible', timeout: 10000 });
-    await check('write');
-    await page.locator('#letter').fill(letter);
-    await clickButton(page, /Check my letter/);
-    await waitText(page, /Your letter is ready\./);
-    await clickButton(page, /Deliver the letter/);
-    await page.getByRole('heading', { name: /The letter is on its way/ }).first().waitFor({ state: 'visible', timeout: 10000 });
-    await check('deliver');
-
-    await clickButton(page, /Add the letter to the museum/);
-    await page.locator('#label').waitFor({ state: 'visible', timeout: 10000 });
-    await check('museum');
-    await page.locator('#label').fill(label);
-    await clickButton(page, /Check my label/);
-    await waitText(page, /Your label is ready\./);
-    await clickButton(page, /Seal the exhibit/);
-    await page.getByRole('heading', { name: /The Launch Day Letter is ready/ }).first().waitFor({ state: 'visible', timeout: 10000 });
-    await check('complete');
 
     if (errors.length) throw new Error(`${vp.name} console/page errors:\n${errors.join('\n')}`);
 

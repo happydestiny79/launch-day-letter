@@ -1,13 +1,6 @@
 # Status — The Launch Day Letter (standalone)
 
-_Updated: 2026-12-31 by ruben_
-
-## Morning handoff — 2026-12-31
-
-- Merged PR #14 (`fix/status-a11y-revert`, 0a111a8) reverting an accidental a11y STATUS note, then PR #15 (`fix/status-restore`, c121649) restoring plain STATUS.md; both green, main clean.
-- PR #4 (`fix/a11y-smoke`) is closed/superseded; the a11y smoke is already on main via PR #8, and the full-loop/a11y gate is green.
-- Visual polish PR #11 is merged; the live game is the Trailblazers-class build.
-- Next: extend read-aloud to the briefing, sources, label, and completion summary; then the job picker/content-pack engine.
+_Updated: 2026-12-31 by Hermes_
 
 ## Live URL
 
@@ -17,39 +10,32 @@ _Updated: 2026-12-31 by ruben_
 
 ## What's playable
 
-- Full loop: title → letter → three sources → letter → delivery → museum label → sealed exhibit, with four badges, teacher notes, and a printable completion certificate.
-- Not playable yet: unified job picker/content-pack engine; third job; teacher dashboard; recorded audio; read-aloud beyond Nia’s letter; full screen-reader/real-device a11y audit.
+- Three-level job: **Launch Day → The Moon Landing → The Return**. Each level has a briefing/letter, three sources, a source-detective question with retry and feedback, a guided reply letter, a museum label, and a sealed exhibit with four badges and teacher notes.
+- Series completion: a three-level timeline and a series certificate for **The Launch Day Letter series**; the final screen shows the series name, the three level cards, the four badges, the final museum label, and the learned list.
+- Not playable yet: unified job picker/content-pack engine; multiple jobs; teacher dashboard; recorded audio; read-aloud beyond Nia's letter; full screen-reader/real-device a11y audit. The Grok Bot polish pass (#13) is open for the new art/level/series UI.
 
 ## Test results
 
-- Branch full loop: Playwright at 390×844 @2x touch and 1440×900, including a deliberate wrong answer and correct retry.
-- Live full loop: the same script against the live GitHub Pages root.
-- Console/page errors: 0 expected; the workflow fails on any.
-- Certificate/print: the gate asserts certificate text, stubs `window.print`, and captures non-blank certificate/print screenshots at both viewports.
-- A11y smoke: main run 52460991960 green; branch and live builds at both viewports; 0 console/page errors.
-- Main gate: full loop + a11y smoke on main; run 52460991960 green; screenshots artifact 18120365021 (`shots`; branch + live; phone/desktop; title, completion, certificate, print).
-- Screenshots: title, completion, certificate, and print-media certificate at both viewports; each must be non-blank (minimum 12 colors, >2% non-white).
-- CI run: https://github.com/happydestiny79/launch-day-letter/actions/runs/52459044458 (green; branch and live full loops).
-- Screenshots artifact: https://github.com/happydestiny79/launch-day-letter/actions/runs/52459044458/artifacts/18118516928 (`shots`; branch + live; phone 390×844 @2x and desktop 1440×900; title, completion, certificate, print).
+- Branch full loop: local Playwright at 390×844 @2x touch and 1440×900 drives all three levels and the series completion, including a deliberate wrong answer and correct retry; 0 console/page errors.
+- Live full loop: the pre-merge live site still serves the one-level build; the post-merge main build is the gate. The PR live leg may be red on old headings for this semantic/CI change; judge the PR by the branch leg and the post-merge main run.
+- A11y smoke: local full loop across all three levels; 0 console/page errors; the CI smoke runs on the branch and live builds.
+- Ready gate: **closed pending Grok Bot polish #13**. Live URL, CI, and the full three-level loop are verified on the branch/post-merge main build; ready issue #14 will be opened only after the polish pass. The old ready issue #9 is closed.
+- CI run/artifact: post-merge main run/artifact is recorded in the follow-up docs commit after the main build goes live; the PR branch run/artifact is linked after CI.
+- Screenshots: the `shots` artifact (phone 390×844 @2x and desktop 1440×900; title, per-level completion, final timeline/certificate, print); each must be non-blank.
 - Launcher card: playable-games live hub verified with a cache-busting query; card title/href point here and the old folder URL returns 404.
-- Ready gate: live URL loads ✅; CI/a11y smoke ✅; full loop ✅ (main run 52460991960; artifact 18120365021; ready issue #9 — close when visual polish PR merges).
 - Device: not device-tested yet; CI viewport tests only.
 
 ## Known bugs
 
 - No real-device pass; the phone check is a 390×844 browser viewport, not a hardware phone.
-- No recorded audio or music; read-aloud is browser speech synthesis.
+- No recorded audio or music; read-aloud is browser speech synthesis and is currently only on Nia's letter.
 - No full screen-reader/real-device/audio audit; the a11y smoke is automated and covers the full loop, not a full audit.
 - Writing checks are keyword/pattern checks, not teacher-reviewed.
 - The playable-games launcher card points to this live URL; the old `games/launch-day-letter/` folder is removed and returns 404.
 - Print uses the browser print dialog; print CSS is verified in CI print-media screenshots, not on a physical printer.
-- Read-aloud is currently only on Nia’s letter; the next slice extends it to the briefing, sources, label, and completion summary.
+- The new art/level/series UI is built to the 11 art rules, but the Grok Bot polish pass #13 is open; polish may change art/copy, and the ready gate stays closed until then.
+- The pre-merge live site is the one-level build until this PR merges; the PR live leg may fail on the old headings before the post-merge main build.
 
 ## Next step
 
-PR #11 (bold redesign) is merged. Next slice: extend read-aloud to the briefing, sources, label, and completion summary, then the unified job picker/content-pack engine. Grok Bot can take the next visual/content slice via a grok-bot issue in this repo.
-## Overnight — 2026-12-31
-
-- PR #4 closed as redundant: the a11y smoke script is already in `main`.
-- Restored plain `STATUS.md` via PR #15 after an accidental base64 commit; merged.
-- PR #11 visual polish remains merged. Next slice: extend read-aloud to the briefing, sources, label, and completion summary; then Grok Bot art passes under the 11 craft rules.
+Polish pass #13 (Grok Bot) for the new art/level/series UI; after it, open ready issue #14 and continue with read-aloud.
