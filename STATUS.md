@@ -1,6 +1,13 @@
 # Status — The Launch Day Letter (standalone)
 
-_Updated: 2026-12-30 by Grok Bot (visual polish PR)_
+_Updated: 2026-12-31 by ruben_
+
+## Morning handoff — 2026-12-31
+
+- Merged PR #14 (`fix/status-a11y-revert`, 0a111a8) reverting an accidental a11y STATUS note, then PR #15 (`fix/status-restore`, c121649) restoring plain STATUS.md; both green, main clean.
+- PR #4 (`fix/a11y-smoke`) is closed/superseded; the a11y smoke is already on main via PR #8, and the full-loop/a11y gate is green.
+- Visual polish PR #11 is merged; the live game is the Trailblazers-class build.
+- Next: extend read-aloud to the briefing, sources, label, and completion summary; then the job picker/content-pack engine.
 
 ## Live URL
 
@@ -40,4 +47,4 @@ _Updated: 2026-12-30 by Grok Bot (visual polish PR)_
 
 ## Next step
 
-**Grok Bot** holds the baton: PR #11 bold redesign (Trailblazers-class glass UI, launch-night backdrop, hero title card, gameplay screenshot in CI). Merge after Elston playtest sign-off. Following slice: extend read-aloud to the briefing, sources, label, and completion summary.
+PR #11 (bold redesign) is merged. Next slice: extend read-aloud to the briefing, sources, label, and completion summary, then the unified job picker/content-pack engine. Grok Bot can take the next visual/content slice via a grok-bot issue in this repo.
