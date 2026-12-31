@@ -39,3 +39,5 @@ _Updated: 2026-12-31 by Hermes_
 ## Next step
 
 Polish pass #13 (Grok Bot) for the new art/level/series UI; after it, open ready issue #14 and continue with read-aloud.
+
+- 00:29 EST — merged #17 (`Build three-level Launch Day series...`) as `df2b173`; the PR-head live run failed on a stale Pages build, but the merge-commit runs are green and the live site now shows the three-level series UI.
