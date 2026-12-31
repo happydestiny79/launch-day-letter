@@ -41,3 +41,7 @@ _Updated: 2026-12-30 by Grok Bot (visual polish PR)_
 ## Next step
 
 **Grok Bot** holds the baton: PR #11 bold redesign (Trailblazers-class glass UI, launch-night backdrop, hero title card, gameplay screenshot in CI). Merge after Elston playtest sign-off. Following slice: extend read-aloud to the briefing, sources, label, and completion summary.
+## A11y smoke PR (#5)
+
+- Adds `scripts/a11y.mjs`: accessible names/labels, one `h1`, no duplicate IDs, keyboard focus, and console/page errors.
+- `main` already runs that smoke on both the branch build and the live URL; this PR supplies the script and records the result. It is based on `main`, so the workflow/STATUS conflict in PR #4 is avoided.
