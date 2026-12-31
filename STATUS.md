@@ -17,10 +17,10 @@ _Updated: 2026-12-31 by Hermes_
 ## Test results
 
 - Branch full loop: local Playwright at 390×844 @2x touch and 1440×900 drives all three levels and the series completion, including a deliberate wrong answer and correct retry; 0 console/page errors.
-- Live full loop: the pre-merge live site still serves the one-level build; the post-merge main build is the gate. The PR live leg may be red on old headings for this semantic/CI change; judge the PR by the branch leg and the post-merge main run.
+- Live full loop: main run 52908825130 green on the post-merge live build; the pre-merge PR #17 live leg was red on the old one-level headings (expected for this semantic/CI change), and the branch leg was green; the post-merge main run is the gate.
 - A11y smoke: local full loop across all three levels; 0 console/page errors; the CI smoke runs on the branch and live builds.
-- Ready gate: **closed pending Grok Bot polish #13**. Live URL, CI, and the full three-level loop are verified on the branch/post-merge main build; ready issue #14 will be opened only after the polish pass. The old ready issue #9 is closed.
-- CI run/artifact: post-merge main run/artifact is recorded in the follow-up docs commit after the main build goes live; the PR branch run/artifact is linked after CI.
+- Ready gate: **closed pending Grok Bot polish #13**. Live URL, CI, and the full three-level loop are verified on main run 52908825130 (artifact 18306796656); ready issue #14 will be opened only after the polish pass. The old ready issue #9 is closed; #14 is not open.
+- CI run/artifact: main run 52908825130 green (push to main after PR #17 merge); shots artifact 18306796656 (`shots`; branch + live; phone 390×844 @2x and desktop 1440×900; title, per-level completion, final timeline/certificate, print). PR #17 merged (squash, df2b173); the pre-merge PR #17 run 52908394595 was red on the old one-level live headings; the branch leg was green and the post-merge main run is the gate.
 - Screenshots: the `shots` artifact (phone 390×844 @2x and desktop 1440×900; title, per-level completion, final timeline/certificate, print); each must be non-blank.
 - Launcher card: playable-games live hub verified with a cache-busting query; card title/href point here and the old folder URL returns 404.
 - Device: not device-tested yet; CI viewport tests only.
@@ -34,7 +34,7 @@ _Updated: 2026-12-31 by Hermes_
 - The playable-games launcher card points to this live URL; the old `games/launch-day-letter/` folder is removed and returns 404.
 - Print uses the browser print dialog; print CSS is verified in CI print-media screenshots, not on a physical printer.
 - The new art/level/series UI is built to the 11 art rules, but the Grok Bot polish pass #13 is open; polish may change art/copy, and the ready gate stays closed until then.
-- The pre-merge live site is the one-level build until this PR merges; the PR live leg may fail on the old headings before the post-merge main build.
+- The pre-merge live site was the one-level build until PR #17 merged; the PR live leg failed on the old headings before the post-merge main build. The post-merge main live is the three-level build.
 
 ## Next step
 
